@@ -62,7 +62,7 @@ npm의 '--save-dev' 옵션을 사용하면 개발시 사용한 모듈을 'packag
 ### 'hello-app' 실행
 nw.exe 명령으로 'hello-app' 을 다음 같이 실행할 수 있다.
 ```bash
-$ nwjs-v0.12.0-win-ia32/nw.exe NWjs-tutorial/nwjs-tutorial-kr/hello-app/
+$ nw.exe ./hello-app
 ```
 
 
