@@ -60,12 +60,46 @@ npm의 '--save-dev' 옵션을 사용하면 개발시 사용한 모듈을 'packag
 ```
 
 ### 'hello-app' 실행
-nw.exe 명령으로 'hello-app' 을 다음 같이 실행할 수 있다.
+nw.exe 명령으로 'hello-app' 을 다음 같이 실행한다.
 ```bash
 $ nw.exe ./hello-app
 ```
 
 
+
+## 'hello-app' 패키징
+네이티브 앱으로 패키징을 하려면 웹 앱 콘텐츠를, 여기서 'hello-app' 폴더와 package.json에 관련된 모듈이 포함된 폴더를 'zip'으로 압축해서 NW.js로 네이티브 앱으로 생성할 수 있다.
+
+### 압축하기
+압축 유틸리티를 이용해서 'hello-app' 폴더를 압축하는데 확장자는 '.nw' 로 만든다.
+#### Windows 압축
+윈도우 자체의 압축유틸리티나 3rd party 압축유틸리리를 이용해서 'hello-app' 폴더를 'hello-app.nw' 확장자로 압축한다.
+
+
+#### Linux/MacOSX
+zip 유틸리티로 서브디렉토리를 포함해 다음 같이 'hello-app.nw'로 압축한다.
+```bash
+$ls hello-app/
+$zip -r hello-app.nw *
+```
+
+### 패키징 하기
+'hello-app.nw' 압축 파일을 'nw.exe' 실행 파일이 있는 폴더로 옮긴다;
+```bash
+$mv hello-app.nw ~/nwjs-v0.12.0
+```
+다음 복사 명령을 이용해서 네이티브 실행 파일로 merge한다.
+
+
+#### Windows
+```
+copy /b nw.exe+app.nw app.exe 
+```
+
+#### Linux / Mac OSX
+```bash
+$cat /usr/bin/nw app.nw > app && chmod +x app 
+```
 
 #참조
  - [nwJS로 데스크탑 앱 작성하기](https://strongloop.com/strongblog/creating-desktop-applications-with-node-webkit/)
