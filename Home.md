@@ -92,14 +92,22 @@ $mv hello-app.nw ~/nwjs-v0.12.0
 
 
 #### Windows
+다음 'copy' 명령은 바이너리복사로 nw.js 네이티브와 웹 앱을 하나의 실행 파일로 만들어 준다.
 ```
 copy /b nw.exe+app.nw app.exe 
 ```
 
-#### Linux / Mac OSX
+
+#### Linux 
+리눅스와 맥은 'cat'을 이용해서 하나의 실행파일로 생성할 수 있다.
+
 ```bash
 $cat /usr/bin/nw app.nw > app && chmod +x app 
 ```
 
+#### Mac OSX
+
+
 #참조
+ - [How to package ...](https://github.com/nwjs/nw.js/wiki/How-to-package-and-distribute-your-apps)
  - [nwJS로 데스크탑 앱 작성하기](https://strongloop.com/strongblog/creating-desktop-applications-with-node-webkit/)
